@@ -1,0 +1,21 @@
+/* Laptops and small desktops (up to 1440px) */
+
+.site-nav {
+    padding: 1rem;
+}
+
+.logo-dr {
+    font-size: 2.5rem;
+}
+
+.logo-dental {
+    font-size: 2.5rem;
+}
+
+.services-grid {
+    gap: 1.25rem;
+}
+
+.info-grid {
+    gap: 1.25rem;
+}

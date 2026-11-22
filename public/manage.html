@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a98467">
+    <title>Your Appointment | Dr. Rath's Dental Care</title>
+    <link rel="icon" type="image/png" href="clinic-logo.png">
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/appointment.css">
+    <link rel="stylesheet" href="css/appointment-laptop.css" media="screen and (max-width: 1440px)">
+    <link rel="stylesheet" href="css/appointment-tablet.css" media="screen and (max-width: 1024px)">
+    <link rel="stylesheet" href="css/appointment-mobile.css" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="css/appointment-smallphone.css" media="screen and (max-width: 480px)">
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main">
+        <div class="nav-group">
+            <img class="brand-logo" src="clinic-logo.png" width="125" height="125" alt="Dr. Rath's Dental Care Logo">
+            <div class="logo-container">
+                <div class="logo-dr">Dr.Rath's</div>
+                <div class="logo-dental">DENTAL CARE</div>
+                <div class="logo-360">360° dental solutions</div>
+            </div>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNavLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-group nav-right">
+            <ul class="nav-links" id="primaryNavLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+                <li><a href="index.html#location">Location</a></li>
+            </ul>
+            <a href="index.html" class="btn btn-light">← Back to Home</a>
+        </div>
+    </nav>
+
+    <main class="booking">
+        <section class="appointment-card thankyou" id="card" aria-live="polite">
+            <h1 id="title">Your appointment</h1>
+            <p id="msg">Loading…</p>
+            <dl class="summary" id="sum" hidden></dl>
+            <p class="form-error" id="err" role="alert" hidden></p>
+            <div class="thankyou-actions">
+                <button type="button" class="btn btn-outline" id="cancelBtn" hidden>Cancel this appointment</button>
+                <a href="appointment.html" class="btn btn-primary">Book a new appointment</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-brand">Dr. Rath's Dental Care</p>
+                <p>Advanced dentistry with 360° dental solutions</p>
+            </div>
+            <div>
+                <h2>Contact</h2>
+                <ul>
+                    <li><a href="tel:+919776903096">+919776903096</a></li>
+                    <li><a href="mailto:dr.rathsdentalcare@gmail.com">dr.rathsdentalcare@gmail.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Hours</h2>
+                <ul>
+                    <li>Mon–Sat: 9am–1pm &amp; 5pm–8pm</li>
+                    <li>Sunday: 9am–1pm</li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-bottom">© Dr. Rath's Dental Care</p>
+    </footer>
+    <script>
+    (function () {
+        const $ = (i) => document.getElementById(i);
+        const p = new URLSearchParams(location.search), ref = p.get('ref') || '', k = p.get('k') || '';
+        const rows = (a) => { const d = $('sum'); d.textContent = '';
+            [['Reference', a.ref], ['Name', a.name], ['Service', a.service || 'Not specified'], ['Date', a.dateLong], ['Time', a.timeLabel]]
+                .forEach(([x, y]) => { const dt = document.createElement('dt'); dt.textContent = x; const dd = document.createElement('dd'); dd.textContent = y; d.append(dt, dd); });
+            d.hidden = false; };
+        const show = (a, canCancel) => {
+            rows(a);
+            $('msg').textContent = a.status === 'cancelled' ? 'This appointment has been cancelled.' : a.status === 'confirmed' ? 'Your appointment is confirmed.' : 'This appointment is closed.';
+            $('cancelBtn').hidden = !canCancel;
+        };
+        fetch('/api/appointments/' + encodeURIComponent(ref) + '?k=' + encodeURIComponent(k))
+            .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+            .then(({ ok, d }) => { if (!ok) throw d.error; show(d, d.canCancel); })
+            .catch((e) => { $('msg').textContent = (e && e.message) || 'We could not load this appointment.'; });
+        $('cancelBtn').addEventListener('click', () => {
+            if (!confirm('Cancel this appointment? The time will be released for other patients.')) return;
+            $('cancelBtn').disabled = true;
+            fetch('/api/appointments/' + encodeURIComponent(ref) + '/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k }) })
+                .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+                .then(({ ok, d }) => { if (!ok) throw d.error; $('msg').textContent = 'Your appointment has been cancelled. A confirmation is on its way to your WhatsApp.'; $('cancelBtn').hidden = true; })
+                .catch((e) => { $('cancelBtn').disabled = false; $('err').textContent = (e && e.message) || 'Could not cancel. Please call the clinic.'; $('err').hidden = false; });
+        });
+    })();
+    </script>
+    <script src="js/navigation.js" defer></script>
+</body>
+</html>

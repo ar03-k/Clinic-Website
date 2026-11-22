@@ -1,0 +1,214 @@
+/* =========================================================
+   Appointment page (desktop base). Shared parts: common.css
+   ========================================================= */
+
+.booking {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: clamp(1rem, 3vh, 2.5rem) var(--gutter) clamp(1.5rem, 4vh, 3rem);
+}
+
+.appointment-card {
+    padding: clamp(1.25rem, 3.2vh, 2.25rem) clamp(1.25rem, 3vw, 2.5rem);
+    background: var(--cream);
+    border: 1px solid var(--tan);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.appointment-card h1 {
+    margin-bottom: 0.4rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+}
+
+.subtitle {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    color: var(--brown);
+    border-bottom: 2px solid var(--tan);
+}
+
+/* ---------- Form ---------- */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+label {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.req {
+    color: var(--brown);
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.6rem 1rem;
+    font: inherit;
+    font-size: 1rem; /* 16px minimum stops iOS zooming into fields */
+    color: var(--text);
+    background-color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #8a7a6a;
+}
+
+input:hover,
+select:hover:not(:disabled) {
+    border-color: var(--tan);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--tan);
+    box-shadow: 0 0 0 3px rgba(169, 132, 103, 0.3);
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.75rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b4c3a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+}
+
+select:disabled {
+    cursor: not-allowed;
+    color: #8a7a6a;
+    background-color: var(--sand);
+}
+
+input[type='date'] {
+    min-height: 2.9rem;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 1.25rem;
+    min-height: 3rem;
+    font-size: 1.05rem;
+}
+
+#appointmentForm .btn-block {
+    background: var(--brown);
+}
+
+.site-nav .btn-light {
+    color: var(--brown);
+}
+
+.site-nav .btn-light:hover {
+    color: var(--cream);
+}
+
+.form-note {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--brown);
+}
+
+.form-error {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: #8a2f1d;
+    background: #fbe9e4;
+    border: 1px solid #e3b4a8;
+    border-radius: var(--radius-md);
+}
+
+.form-error[hidden] {
+    display: none;
+}
+
+/* ---------- Thank you ---------- */
+
+.thankyou {
+    text-align: center;
+}
+
+.thankyou-icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto 1.25rem;
+    color: var(--cream);
+    background: var(--tan);
+    border-radius: 50%;
+}
+
+.thankyou-icon .icon {
+    width: 2rem;
+    height: 2rem;
+    stroke-width: 2.2;
+}
+
+.thankyou h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.4rem);
+}
+
+.thankyou h2:focus {
+    outline: none;
+}
+
+.thankyou p {
+    margin: 0 auto 0.6rem;
+    max-width: 32rem;
+    font-size: 1.1rem;
+    color: var(--ink);
+}
+
+.thankyou .thankyou-fallback {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+}
+
+.thankyou-fallback a {
+    font-weight: 600;
+    color: var(--brown);
+}
+
+.thankyou-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 1.75rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Short desktop/laptop screens: tighten so the whole form fits without scrolling */
+@media (min-width: 769px) and (max-height: 780px) {
+    .appointment-card h1 { font-size: 1.6rem; }
+    .subtitle { margin-bottom: 0.9rem; padding-bottom: 0.5rem; }
+    .form-grid { gap: 0.75rem 1.25rem; }
+    .btn-block { margin-top: 1rem; }
+    .form-note { display: none; }
+}

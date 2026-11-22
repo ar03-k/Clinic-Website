@@ -1,0 +1,33 @@
+{
+  "clinicName": "Dr. Rath's Dental Care",
+  "address": "Bikash Nagar, Turanga, Angul, Odisha - 759123",
+
+  "tzOffsetMinutes": 330,
+  "slotMinutes": 60,
+  "chairs": 1,
+  "bookingWindowDays": 60,
+  "minLeadMinutes": 30,
+  "holdSeconds": 180,
+  "maxActivePerPhone": 3,
+
+  "hours": {
+    "mon": [["09:00", "13:00"], ["17:00", "20:00"]],
+    "tue": [["09:00", "13:00"], ["17:00", "20:00"]],
+    "wed": [["09:00", "13:00"], ["17:00", "20:00"]],
+    "thu": [["09:00", "13:00"], ["17:00", "20:00"]],
+    "fri": [["09:00", "13:00"], ["17:00", "20:00"]],
+    "sat": [["09:00", "13:00"], ["17:00", "20:00"]],
+    "sun": [["09:00", "13:00"]]
+  },
+
+  "services": [
+    "Teeth Cleaning",
+    "Braces",
+    "Root Canal Treatment",
+    "Tooth Filling",
+    "Smile Designing",
+    "Dental Implants",
+    "Dentures",
+    "Pediatric Dentistry"
+  ]
+}

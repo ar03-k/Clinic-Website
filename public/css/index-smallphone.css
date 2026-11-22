@@ -1,0 +1,80 @@
+/* Small phones (up to 480px) */
+
+.hero-actions .btn {
+    flex: 1 1 100%;
+}
+
+/* Service cards become compact rows */
+.services-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+}
+
+.service-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.1rem;
+    text-align: left;
+}
+
+.service-card:hover {
+    transform: none;
+}
+
+.service-card h3 {
+    font-size: 1.1rem;
+}
+
+.timing-row {
+    grid-template-columns: 5.5rem 1fr;
+}
+
+.info-card {
+    padding: 1.4rem;
+}
+
+.hero-doctor img {
+    width: 80px;
+    height: 80px;
+}
+
+.doctor-name {
+    font-size: 1.2rem;
+}
+
+.doctor-creds {
+    font-size: 0.92rem;
+}
+
+.logo-dr {
+    font-size: 2rem;
+}
+
+.logo-dental {
+    font-size: 2rem;
+}
+
+.logo-360 {
+    font-size: 1rem;
+}
+
+.brand-logo {
+    width: 90px;
+    height: 90px;
+}
+
+.nav-right {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+}
+
+.nav-links {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.site-nav .btn {
+    width: 100%;
+}

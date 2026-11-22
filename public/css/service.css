@@ -1,0 +1,607 @@
+/* =========================================================
+   Service detail pages (services/*.html)
+   Loaded after common.css, index.css and the index-* breakpoint
+   sheets, so the navigation strip is identical to the home page.
+   ========================================================= */
+
+/* ---------- Hero ---------- */
+
+.svc-hero {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--sand) 100%);
+    border-bottom: 1px solid var(--line);
+}
+
+.svc-hero-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 3.5vw, 3rem) var(--gutter) clamp(4rem, 7vw, 6rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+}
+
+.crumbs {
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+.crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.crumbs li + li::before {
+    content: '/';
+    margin-right: 0.4rem;
+    opacity: 0.5;
+}
+
+.crumbs a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.crumbs a:hover {
+    text-decoration: underline;
+}
+
+.crumbs [aria-current] {
+    opacity: 0.8;
+}
+
+.svc-hero h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 1.2rem + 3vw, 3.4rem);
+}
+
+.svc-lead {
+    max-width: 36rem;
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+    color: var(--ink);
+}
+
+.svc-hero-actions .btn-primary {
+    background: var(--brown);
+}
+
+.svc-hero-actions .btn-ghost:hover {
+    background: var(--brown);
+    border-color: transparent;
+    color: var(--cream);
+    box-shadow: 0 10px 18px -8px rgba(74, 53, 37, 0.5);
+}
+
+.site-nav .btn-light:not(:hover) {
+    color: var(--brown);
+}
+
+.svc-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 330px;
+    margin-inline: auto;
+    aspect-ratio: 1;
+}
+
+.svc-art::before,
+.svc-art::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+}
+
+.svc-art::before {
+    inset: 0;
+    background: var(--sand);
+    border: 1px solid var(--line);
+}
+
+.svc-art::after {
+    inset: 11%;
+    border: 1px dashed var(--tan);
+    opacity: 0.7;
+}
+
+.svc-art-core {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 56%;
+    aspect-ratio: 1;
+    color: var(--brown);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    box-shadow: var(--shadow-md);
+}
+
+.svc-art-core .icon {
+    width: 46%;
+    height: 46%;
+    stroke-width: 1.2;
+}
+
+/* ---------- Quick facts (overlap the hero edge) ---------- */
+
+.svc-facts {
+    position: relative;
+    z-index: 1;
+    max-width: var(--maxw);
+    margin: -2.9rem auto 0;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.svc-fact {
+    padding: 1.25rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.svc-fact dt {
+    margin-bottom: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brown);
+}
+
+.svc-fact dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* ---------- Main content + booking aside ---------- */
+
+.svc-layout {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    align-items: start;
+    gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.svc-main > section + section {
+    margin-top: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.svc-main h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+}
+
+.svc-main p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--ink);
+}
+
+.svc-main p + p {
+    margin-top: 1rem;
+}
+
+.checks {
+    display: grid;
+    gap: 0.8rem;
+    padding: 0;
+    list-style: none;
+}
+
+.checks li {
+    position: relative;
+    padding-left: 2.25rem;
+    line-height: 1.6;
+    color: var(--ink);
+}
+
+.checks li::before {
+    content: '';
+    position: absolute;
+    top: 0.1rem;
+    left: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4c3a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 62% no-repeat;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+
+.steps {
+    display: grid;
+    gap: 1.25rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    position: relative;
+    padding-left: 3.5rem;
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-weight: 700;
+    color: var(--cream);
+    background: var(--tan);
+    border-radius: 50%;
+}
+
+.steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 2.75rem;
+    bottom: -1.1rem;
+    left: 1.2rem;
+    width: 2px;
+    background: var(--line);
+}
+
+.steps h3 {
+    margin-bottom: 0.2rem;
+    font-size: 1.15rem;
+}
+
+.steps p {
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.note {
+    margin-top: clamp(2.25rem, 5vw, 3.25rem);
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--sand);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+.svc-aside {
+    position: sticky;
+    top: 12rem;
+    padding: 1.75rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.svc-aside h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+}
+
+.svc-aside p {
+    margin-bottom: 1.25rem;
+    font-size: 0.97rem;
+    color: var(--ink);
+}
+
+.svc-aside .btn {
+    width: 100%;
+}
+
+.svc-aside .btn-primary {
+    background: var(--brown);
+}
+
+.svc-aside .btn-ghost:hover {
+    background: var(--brown);
+    border-color: transparent;
+}
+
+.svc-aside .btn + .btn {
+    margin-top: 0.7rem;
+}
+
+.aside-hours {
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    font-size: 0.92rem;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+}
+
+.aside-hours strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--brown);
+}
+
+/* ---------- Photos ---------- */
+
+.svc-wide {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(2.75rem, 6vw, 4.5rem) var(--gutter) 0;
+}
+
+.svc-wide > h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+    text-align: center;
+}
+
+.svc-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.svc-photos figure {
+    margin: 0;
+    overflow: hidden;
+    background: var(--sand);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.svc-photos img {
+    width: 100%;
+    height: auto; /* overrides the height attribute so the 4:3 ratio applies */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: transform 0.6s ease;
+}
+
+.svc-photos img:focus-visible {
+    outline: 3px solid var(--brown);
+    outline-offset: 3px;
+}
+
+.svc-photos figure:hover img {
+    transform: scale(1.05);
+}
+
+.svc-lightbox {
+    max-width: 94vw;
+    max-height: 94vh;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+}
+
+.svc-lightbox::backdrop {
+    background: rgba(44, 30, 20, 0.94);
+}
+
+.svc-lightbox img {
+    display: block;
+    max-width: 94vw;
+    max-height: 92vh;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+    max-width: 52rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.faq details {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.faq details[open] {
+    border-color: var(--tan);
+    box-shadow: var(--shadow-sm);
+}
+
+.faq summary {
+    position: relative;
+    padding: 1.1rem 3.25rem 1.1rem 1.4rem;
+    font-weight: 600;
+    color: var(--brown);
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 1.4rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 2px solid var(--brown);
+    border-bottom: 2px solid var(--brown);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.25s ease;
+}
+
+.faq details[open] summary::after {
+    transform: translateY(-30%) rotate(225deg);
+}
+
+.faq p {
+    padding: 0 1.4rem 1.2rem;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+/* ---------- Call to action + other services ---------- */
+
+.svc-cta {
+    margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+    padding: clamp(2rem, 5vw, 3.25rem) var(--gutter);
+    max-width: calc(var(--maxw) - 2 * var(--gutter));
+    text-align: center;
+    color: var(--cream);
+    background: var(--brown);
+    border-radius: var(--radius-xl);
+}
+
+.svc-cta h2 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+    color: var(--cream);
+}
+
+.svc-cta p {
+    max-width: 34rem;
+    margin: 0 auto 1.5rem;
+    opacity: 0.92;
+}
+
+.svc-cta .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+}
+
+.svc-cta .btn-light:not(:hover),
+.svc-cta .btn-outline:hover {
+    color: var(--brown);
+}
+
+.svc-cta :focus-visible {
+    outline-color: var(--cream);
+}
+
+.svc-others {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+    text-align: center;
+}
+
+.svc-others h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 0;
+    list-style: none;
+}
+
+.chips a {
+    display: inline-block;
+    padding: 0.6rem 1.15rem;
+    font-weight: 600;
+    color: var(--brown);
+    text-decoration: none;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.chips a:hover {
+    color: var(--cream);
+    background: var(--brown);
+    border-color: var(--tan);
+    transform: translateY(-2px);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+    .svc-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .svc-aside {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .svc-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-bottom: 4.5rem;
+    }
+
+    .svc-art {
+        max-width: 170px;
+        order: -1;
+        margin-inline: 0;
+    }
+
+    .svc-facts {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-top: -2.5rem;
+    }
+
+    .svc-hero-actions .btn,
+    .svc-cta .btn {
+        flex: 1 1 100%;
+    }
+
+    .svc-cta {
+        margin-inline: var(--gutter);
+        border-radius: var(--radius-lg);
+    }
+}
+
+/* Photos become a swipeable row on phones */
+@media (max-width: 640px) {
+    .svc-photos {
+        display: flex;
+        gap: 0.75rem;
+        margin-inline: calc(-1 * var(--gutter));
+        padding: 0 var(--gutter) 0.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .svc-photos::-webkit-scrollbar {
+        display: none;
+    }
+
+    .svc-photos figure {
+        flex: 0 0 82%;
+        scroll-snap-align: center;
+    }
+}

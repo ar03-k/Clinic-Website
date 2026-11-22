@@ -1,0 +1,9 @@
+/* Tablets (up to 1024px) */
+
+.booking {
+    max-width: 900px;
+}
+
+.form-grid {
+    gap: 1rem;
+}

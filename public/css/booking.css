@@ -1,0 +1,40 @@
+/* Booking confirmation pop-up, summary lists and small helpers. Colours reuse the site palette. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.summary { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin: 1rem 0; text-align: left; }
+.summary dt { color: #6b5a4b; font-size: .9rem; }
+.summary dd { font-weight: 600; color: #2c2c2c; overflow-wrap: anywhere; }
+
+.confirm {
+    width: min(480px, calc(100% - 2rem));
+    border: 0; border-radius: 14px; padding: 0;
+    background: #fefae0; color: #2c2c2c;
+    box-shadow: 0 20px 50px rgba(0,0,0,.28);
+    margin: auto;
+}
+.confirm::backdrop { background: rgba(44, 44, 44, .55); }
+.confirm-box { padding: 1.5rem 1.5rem 1.25rem; border-top: 6px solid #a98467; border-radius: 14px; }
+.confirm h2 { font-size: 1.35rem; margin-bottom: .25rem; }
+.hold-note { font-size: .9rem; color: #6b5a4b; }
+.hold-note strong { font-variant-numeric: tabular-nums; }
+.confirm-wa { font-size: .9rem; margin-top: .75rem; line-height: 1.45; }
+.confirm .form-error { margin-top: .75rem; }
+.confirm-actions { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; margin-top: 1.25rem; }
+.confirm { overflow: hidden; }
+.confirm-actions .btn { cursor: pointer; padding: .7rem 1.2rem; border-radius: 8px; border: 2px solid #a98467; font: inherit; font-weight: 600; }
+.confirm-actions .btn-primary { background: #a98467; color: #fefae0; }
+.confirm-actions .btn-ghost { background: transparent; color: #6b5a4b; }
+.confirm-actions .btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+.ty-when { font-weight: 600; }
+.thankyou .summary { max-width: 380px; margin-inline: auto; }
+
+#appointment_time option:disabled { color: #9a8f84; }
+
+@media (max-width: 480px) {
+    .confirm-box { padding: 1.25rem 1rem 1rem; }
+    .confirm-actions { flex-direction: column-reverse; }
+    .confirm-actions .btn { width: 100%; text-align: center; }
+    .summary { grid-template-columns: 1fr; gap: 0; }
+    .summary dd { margin-bottom: .5rem; }
+}

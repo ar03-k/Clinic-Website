@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a98467">
+    <title>Book Appointment | Dr. Rath's Dental Care</title>
+    <link rel="icon" type="image/png" href="clinic-logo.png">
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/appointment.css">
+    <link rel="stylesheet" href="css/appointment-laptop.css" media="screen and (max-width: 1440px)">
+    <link rel="stylesheet" href="css/appointment-tablet.css" media="screen and (max-width: 1024px)">
+    <link rel="stylesheet" href="css/appointment-mobile.css" media="screen and (max-width: 768px)">
+    <link rel="stylesheet" href="css/appointment-smallphone.css" media="screen and (max-width: 480px)">
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main">
+        <div class="nav-group">
+            <img class="brand-logo" src="clinic-logo.png" width="125" height="125" alt="Dr. Rath's Dental Care Logo">
+            <div class="logo-container">
+                <div class="logo-dr">Dr.Rath's</div>
+                <div class="logo-dental">DENTAL CARE</div>
+                <div class="logo-360">360° dental solutions</div>
+            </div>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNavLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-group nav-right">
+            <ul class="nav-links" id="primaryNavLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+                <li><a href="index.html#location">Location</a></li>
+            </ul>
+            <a href="index.html" class="btn btn-light">← Back to Home</a>
+        </div>
+    </nav>
+
+    <main class="booking">
+        <section class="appointment-card" id="appointmentFormCard" aria-labelledby="bookingTitle">
+            <h1 id="bookingTitle">Book your appointment</h1>
+            <p class="subtitle">Fill the form below. Pick a free time and you'll get a confirmation on WhatsApp instantly.</p>
+
+            <form id="appointmentForm" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" name="Full Name" id="fullName" autocomplete="name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+                        <input type="tel" name="Phone" id="phone" inputmode="tel" autocomplete="tel" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" name="Email" id="email" autocomplete="email" placeholder="Optional">
+                    </div>
+
+                    <div class="field">
+                        <label for="service">Service</label>
+                        <select name="Service" id="service">
+                            <option value="">Select</option>
+                            <option>Teeth Cleaning</option>
+                            <option>Braces</option>
+                            <option>Root Canal Treatment</option>
+                            <option>Tooth Filling</option>
+                            <option>Smile Designing</option>
+                            <option>Dental Implants</option>
+                            <option>Dentures</option>
+                            <option>Pediatric Dentistry</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="appointment_date">Select date <span class="req" aria-hidden="true">*</span></label>
+                        <input type="date" name="Appointment Date" id="appointment_date" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="appointment_time">Select time <span class="req" aria-hidden="true">*</span></label>
+                        <select name="Appointment Time" id="appointment_time" required disabled>
+                            <option value="">Choose date</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+                <p class="form-error" id="formError" role="alert" hidden></p>
+
+                <button type="submit" class="btn btn-primary btn-block">Review &amp; book →</button>
+                <p class="form-note">You'll review your details first. Confirmation arrives on WhatsApp automatically.</p>
+            </form>
+        </section>
+
+        <!-- Thank-you message (hidden until the form is sent) -->
+        <section id="thankyouMessage" class="appointment-card thankyou hidden" aria-live="polite">
+            <div class="thankyou-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2 id="thankyouTitle" tabindex="-1">You're booked!</h2>
+            <p id="tyWhen" class="ty-when"></p>
+            <dl class="summary" id="tySummary"></dl>
+            <p>A confirmation with these details is on its way to your WhatsApp.</p>
+            <p class="thankyou-fallback">Need to change plans? <a id="manageLink" href="#">Manage or cancel this booking</a></p>
+            <div class="thankyou-actions">
+                <a href="index.html" class="btn btn-primary">← Return to Home</a>
+                <a href="appointment.html" class="btn btn-ghost">Book another appointment</a>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="confirmDialog" class="confirm" aria-labelledby="confirmTitle">
+        <form method="dialog" class="confirm-box" id="confirmBox">
+            <h2 id="confirmTitle">Confirm your appointment</h2>
+            <dl class="summary" id="confirmSummary"></dl>
+            <p class="hold-note" id="holdNote">We're holding this time for you for <strong id="holdTimer">3:00</strong>.</p>
+            <p class="form-error" id="confirmError" role="alert" hidden></p>
+            <p class="confirm-wa">Pressing <b>Confirm booking</b> sends your details to the clinic and a confirmation to your WhatsApp (<span id="confirmPhone"></span>).</p>
+            <div class="confirm-actions">
+                <button type="button" class="btn btn-ghost" id="editBtn">Edit details</button>
+                <button type="button" class="btn btn-primary" id="confirmBtn">Confirm booking</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-brand">Dr. Rath's Dental Care</p>
+                <p>Advanced dentistry with 360° dental solutions</p>
+            </div>
+            <div>
+                <h2>Contact</h2>
+                <ul>
+                    <li><a href="tel:+919776903096">+919776903096</a></li>
+                    <li><a href="mailto:dr.rathsdentalcare@gmail.com">dr.rathsdentalcare@gmail.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Hours</h2>
+                <ul>
+                    <li>Mon–Sat: 9am–1pm &amp; 5pm–8pm</li>
+                    <li>Sunday: 9am–1pm</li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-bottom">© Dr. Rath's Dental Care</p>
+    </footer>
+    <script src="js/booking.js"></script>
+    <script src="js/navigation.js" defer></script>
+</body>
+</html>

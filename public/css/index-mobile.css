@@ -1,0 +1,73 @@
+/* Large phones and small tablets (up to 768px) */
+
+.hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.hero-lead {
+    margin-bottom: 1.5rem;
+}
+
+/* Doctor card turns horizontal to save vertical space */
+.hero-doctor {
+    flex-direction: row;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    text-align: left;
+}
+
+.hero-doctor img {
+    width: 96px;
+    height: 96px;
+    border-radius: var(--radius-md);
+}
+
+.doctor-name {
+    font-size: 1.35rem;
+}
+
+.info-grid {
+    grid-template-columns: 1fr;
+}
+
+.location-card {
+    grid-template-columns: auto 1fr;
+    padding: 1.5rem;
+}
+
+.location-card .btn {
+    grid-column: 1 / -1;
+}
+
+.logo-dr {
+    font-size: 2rem;
+}
+
+.logo-dental {
+    font-size: 2rem;
+}
+
+.logo-360 {
+    font-size: 1rem;
+}
+
+.brand-logo {
+    width: 90px;
+    height: 90px;
+}
+
+.nav-right {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+}
+
+.nav-links {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.site-nav .btn {
+    width: 100%;
+}

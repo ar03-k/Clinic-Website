@@ -1,0 +1,16 @@
+/* Small phones (up to 480px) */
+
+
+.subtitle {
+    font-size: 0.95rem;
+}
+
+.thankyou p {
+    font-size: 1rem;
+}
+
+@media (max-width: 359px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

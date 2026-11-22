@@ -1,0 +1,24 @@
+/* Laptops and small desktops (up to 1440px) */
+
+.site-nav {
+    padding: 1rem;
+}
+
+.booking {
+    max-width: 820px;             /* narrower card suits 2 columns */
+}
+
+.appointment-card {
+    padding: 1.5rem 2.25rem;
+}
+
+.form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));   /* 3 rows x 2 cols */
+    gap: 0.9rem 1.5rem;
+}
+
+input,
+select,
+input[type='date'] {
+    min-height: 3rem;
+}

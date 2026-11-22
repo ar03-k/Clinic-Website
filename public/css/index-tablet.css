@@ -1,0 +1,27 @@
+/* Tablets and small laptops (up to 1024px) */
+
+.hero-inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.info-card:last-child {
+    grid-column: 1 / -1;
+}
+
+.site-nav {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+}
+
+.nav-right {
+    justify-content: center;
+}

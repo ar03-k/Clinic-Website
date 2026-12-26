@@ -146,6 +146,17 @@ async function createApp(overrides = {}) {
         if (req.query.db) await db.get('SELECT 1 AS ok');
         res.json({ ok: true, whatsapp: cfg.wa.enabled ? 'live' : 'dry-run', database: cfg.db.url.startsWith('libsql') ? 'turso' : 'file' });
     }));
+    // Clean addresses like Netlify: /appointment.html -> /appointment, /index.html -> /
+    app.use((req, res, next) => {
+        if ((req.method === 'GET' || req.method === 'HEAD') && req.path.endsWith('.html')
+            && !req.path.startsWith('/admin') && !req.path.startsWith('/api')) {
+            let target = req.path.slice(0, -5);
+            if (target === '/index') target = '/';
+            else if (target.endsWith('/index')) target = target.slice(0, -5);
+            return res.redirect(301, target + req.url.slice(req.path.length)); // keeps ?query
+        }
+        next();
+    });
     app.use(express.static(cfg.siteDir, { extensions: ['html'] }));
 
     // ------------------------------------------------------------------ errors

@@ -33,3 +33,14 @@
         if (window.innerWidth > 768) setOpen(false);
     });
 })();
+
+// Keeps the underline on the tab you just tapped
+(function () {
+    var links = document.querySelectorAll('.nav-links a');
+    links.forEach(function (a) {
+        a.addEventListener('click', function () {
+            links.forEach(function (x) { x.classList.remove('is-active'); });
+            a.classList.add('is-active');
+        });
+    });
+})();

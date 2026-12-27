@@ -526,3 +526,76 @@ a {
         display: none;
     }
 }
+/* ---------- Touch feedback (phones & tablets) ---------- */
+
+/* Remove the browser's blue/grey flash box when something is tapped */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+.btn,
+summary {
+    touch-action: manipulation; /* no double-tap-zoom delay on taps */
+}
+
+@media (hover: none) {
+    /* A finger can't "hover", and the hover style would stay stuck after a tap, so don't lift buttons */
+    .btn:hover,
+    .site-nav .btn:hover {
+        transform: none;
+    }
+
+    .btn,
+    .site-nav .btn {
+        transition: transform 0.3s ease, background-color 0.35s ease, color 0.35s ease,
+            border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Pressed look: shrinks a little and shows the same colours the hover state uses */
+    .btn:active,
+    .site-nav .btn:active {
+        transform: scale(0.95);
+        transition-duration: 0.12s;
+    }
+
+    .btn-primary:active {
+        background: var(--brown);
+        box-shadow: 0 6px 12px -6px rgba(74, 53, 37, 0.6);
+    }
+
+    .btn-light:active {
+        background: var(--brown);
+        color: var(--cream);
+    }
+
+    .btn-outline:active {
+        background: var(--cream);
+        color: var(--tan);
+    }
+
+    .btn-ghost:active {
+        background: var(--tan);
+        color: var(--cream);
+    }
+
+    /* Plain links and tabs: dim while pressed, underline slides in and stays visible */
+    a:not(.btn) {
+        transition: opacity 0.25s ease;
+    }
+
+    a:not(.btn):active {
+        opacity: 0.65;
+    }
+
+    .nav-links a::after {
+        transition: width 0.5s ease, left 0.5s ease;
+    }
+
+    .nav-links a:active::after,
+    .nav-links a.is-active::after {
+        left: 0;
+        width: 100%;
+    }
+}
